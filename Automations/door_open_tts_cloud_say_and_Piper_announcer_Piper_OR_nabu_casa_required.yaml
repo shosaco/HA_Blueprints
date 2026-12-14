@@ -628,7 +628,7 @@ actions:
       then:
       - parallel:
         - choose:
-          - conditions: "{{ tts_action == 'nabu' }}"
+          - conditions: "{{ tts_service == 'nabu' }}"
             sequence:
               - alias: Send a voice message via tts-cloud_say
                 action: tts.cloud_say
@@ -638,7 +638,7 @@ actions:
                   options:
                     voice: !input speaker_voice
                   language: !input speaker_language
-          - conditions: '{{ tts_action == "piper" }}'
+          - conditions: '{{ tts_service == "piper" }}'
             sequence:
               - alias: Send a voice message via Piper Added-on & Wyoming
                 action: tts.speak
@@ -679,7 +679,7 @@ actions:
         - "{{ expand(reminded)[0].state == 'on'}}"
   then:
     choose:
-      - conditions: "{{ tts_action == 'nabu' }}"
+      - conditions: "{{ tts_service == 'nabu' }}"
         sequence:
           - alias: Send a voice message via tts-cloud_say
             action: tts.cloud_say
@@ -689,7 +689,7 @@ actions:
               options:
                 voice: !input speaker_voice
               language: !input speaker_language
-      - conditions: '{{ tts_action == "piper" }}'
+      - conditions: '{{ tts_service == "piper" }}'
         sequence:
           - alias: Send a voice message via Piper Added-on & Wyoming
             action: tts.speak
